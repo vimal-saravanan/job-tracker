@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-mesh"></div>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◎</span>
+        <span class="logo-text">JobTrack</span>
+      </div>
+      <p class="tagline">Every application. Every step. In control.</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- STATS -->
+    <section id="stats">
+      <div class="stat-box">
+        <span class="stat-num" id="total">0</span>
+        <span class="stat-label">Total</span>
+      </div>
+      <div class="stat-box applied">
+        <span class="stat-num" id="count-applied">0</span>
+        <span class="stat-label">Applied</span>
+      </div>
+      <div class="stat-box interview">
+        <span class="stat-num" id="count-interview">0</span>
+        <span class="stat-label">Interview</span>
+      </div>
+      <div class="stat-box offer">
+        <span class="stat-num" id="count-offer">0</span>
+        <span class="stat-label">Offer</span>
+      </div>
+      <div class="stat-box rejected">
+        <span class="stat-num" id="count-rejected">0</span>
+        <span class="stat-label">Rejected</span>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section id="form-section">
+      <h2>Add Application</h2>
+      <div class="form-grid">
+        <input type="text" id="company" placeholder="Company name" />
+        <input type="text" id="role" placeholder="Job role" />
+        <input type="date" id="date" />
+        <select id="status">
+          <option value="Applied">Applied</option>
+          <option value="Interview">Interview</option>
+          <option value="Offer">Offer</option>
+          <option value="Rejected">Rejected</option>
+        </select>
+      </div>
+      <button id="add-btn">+ Add Application</button>
+    </section>
+
+    <!-- LIST -->
+    <section id="list-section">
+      <div class="list-header">
+        <h2>My Applications</h2>
+        <button id="export-btn" onclick="exportCSV()">⬇ Export CSV</button>
+      </div>
+
+      <div id="filters">
+        <button class="filter-btn active" onclick="filterApps('All')">All</button>
+        <button class="filter-btn" onclick="filterApps('Applied')">Applied</button>
+        <button class="filter-btn" onclick="filterApps('Interview')">Interview</button>
+        <button class="filter-btn" onclick="filterApps('Offer')">Offer</button>
+        <button class="filter-btn" onclick="filterApps('Rejected')">Rejected</button>
+      </div>
+
+      <div id="app-list"></div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
